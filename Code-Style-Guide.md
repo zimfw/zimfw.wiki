@@ -44,16 +44,19 @@ when `WARN_CREATE_GLOBAL` is set:
 Flow logic
 ----------
 
-For short single commands, prefer one-liners:
+For short simple commands, prefer one-liners:
 * Short `for` form: `for x (foo bar) print ${x}`
 * Short `if` form: `if [[ -d ${dir} ]] cd ${dir}` (Only applicable when the test part is delimited,
   such as by `[[ ]]` or `(( ))`. See the [Zsh manual](https://zsh.sourceforge.io/Doc/Release/Shell-Grammar.html#Alternate-Forms-For-Complex-Commands).)
-* When the last command is a `return` or `exit`, use `&&`/`||` instead of `if`:
-  `[[ -d ${dir} ]] || return 1`
+
+Also prefer one-liners when a test is followed by commands that end in a `return`, but use
+`&&`/`||` instead of `if`, with `|| return 1` for failures and `&& return 0` for early successes:
+`[[ -d ${dir} ]] || return 1`.
 
 Otherwise, use the `if ...; then`, `for ... in ...; do` or `while ...; do` forms.
 
-Use `(( ))` for arithmetic conditions, and `[[ ]]` for other conditional expressions. Don't use `[ ]`.
+Use `(( ))` for arithmetic conditions, and `[[ ]]` for other conditional expressions, including
+ones that mix both. Don't use `[ ]`.
 
 With arithmetic conditions:
 * Don't use `$` in front of variables: `(( var > 1 ))`
@@ -69,6 +72,8 @@ Use POSIX syntax:
    print bar
  }
 ```
+
+Return 2 for usage errors and 1 for other failures.
 
 Misc
 ----
